@@ -42,7 +42,7 @@ jobs:
             > "$RUNNER_TEMP/source-selection/source-selection.json"
 
       - name: Retain general check source identity
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: volt-easy-portable-source-selection
           path: ${{ runner.temp }}/source-selection/source-selection.json
@@ -160,7 +160,7 @@ jobs:
           cp "$RUNNER_TEMP/verifier-image.txt" "$RUNNER_TEMP/verifier-artifact/"
 
       - name: Transfer verifier platform image to read-only index qualification
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: volt-easy-rc4-verifier-${{ matrix.arch }}
           path: ${{ runner.temp }}/verifier-artifact/
@@ -244,7 +244,7 @@ jobs:
           cp "$RUNNER_TEMP/runtime-image.txt" "$RUNNER_TEMP/runtime-artifact/"
 
       - name: Transfer platform image to read-only index qualification
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: volt-easy-rc4-runtime-${{ matrix.arch }}
           path: ${{ runner.temp }}/runtime-artifact/
@@ -253,7 +253,7 @@ jobs:
 
       - name: Retain native protected FD and import component evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: volt-native-protected-probe-${{ matrix.arch }}
           path: ${{ runner.temp }}/native-protected-probe/
@@ -369,7 +369,7 @@ jobs:
           PY
 
       - name: Retain local runtime and verifier index evidence without publishing images
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: volt-easy-rc4-local-index-evidence
           path: ${{ runner.temp }}/index-evidence/
@@ -438,7 +438,7 @@ jobs:
       # ORIGINAL public proof closure are exported by the coordinator.
       - name: Retain only closed public native qualification result
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: volt-native-arm-signed-local-result
           path: |
